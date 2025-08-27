@@ -161,9 +161,69 @@
 
   * Local mods can be edited without a key.
 
+ ---
+ 
+ ## 8. 🔗 One-Click Install (`deltahub://`)
+ 
+ To allow users to install your mod with a single click from a website (like GameBanana or GitHub), you can use a special `deltahub://` link, also known as a "magnet link." DELTAHUB supports three ways to create such a link, each suited for different scenarios.
+ 
+ ### Preparing the Mod Archive
+ 
+ Regardless of the link variant, the foundation is a correctly structured archive (`.zip`, `.rar`, or `.7z`).
+ 
+ #### **The Easiest Method (Recommended)**
+ 1.  Use the DELTAHUB Mod Editor to create your mod as a **Local Mod**. Fill in all the details and add all the necessary files from your computer.
+ 2.  Save the mod.
+ 3.  Find the mod's folder inside your DELTAHUB user data directory (`.../DELTAHUB/mods/<mod_name>`).
+ 4.  Create an archive of this **entire folder**. The `config.json` file will be at the root of the archive, which is correct.
+ 5.  Upload this archive to a file hosting service that provides **direct download links**.
+ 
+ #### **Manual Archive Structure**
+ If you create the archive manually, it **must** contain a `config.json` file in its root. All other mod files should be placed in subdirectories corresponding to the chapters they modify:
+ 
+ ```
+ - my_mod_archive.zip
+   |- config.json
+   |- icon.png (optional)
+   |- demo/
+   |  |- data.win
+   |- chapter_0/
+   |  |- sprites.zip
+   |- chapter_1/
+   |  |- data.win
+   |  |- music.zip
+   ...
+ ```
+ 
+ #### **`config.json` Essentials for External Download**
+ This file tells DELTAHUB everything about your mod. The Mod Editor generates it for you, but if you create it manually, pay attention to these fields:
+ * `"is_local_mod": true` — **Crucial** for mods distributed this way. It tells DELTAHUB to trust the file paths inside the archive and not try to find the mod on the central server.
+ * `"mod_key"`: Can be left empty or have a unique local identifier.
+ * `"icon_url"`: The relative path to the icon inside the archive (e.g., `"icon.png"`).
+ * `"files"`: An object detailing files for each chapter. Paths inside are relative to their chapter folder (e.g., `data.win`, not `chapter_1/data.win`).
+ 
+ ### The Three Link Variants
+ 
+ 1.  **Full Archive Link (Most Common):** The link points directly to your complete mod archive. This is the standard method for mods not hosted on DELTAHUB.
+     ```
+     deltahub://[https://github.com/user/repo/releases/download/v1.0/mymod.zip](https://github.com/user/repo/releases/download/v1.0/mymod.zip)
+     ```
+ 
+ 2.  **Metadata-Only Link (Smart Install):** For **public mods already in DELTAHUB**. You create an archive containing *only* the `config.json` file of your public mod.
+     ```
+     deltahub://https://.../mymod_metadata.zip
+     ```
+     When clicked, DH reads the `"mod_key"` and downloads the latest files directly from its own servers. This is perfect for "Install" buttons on external sites, as the link is tiny and always points to the latest version.
+ 
+ 3.  **Direct Hash Link (Smart Install):** The most compact variant for public mods. The link contains only the mod's 64-character hash.
+     ```
+     deltahub://<64-character-mod-hash>
+     ```
+     This works identically to the metadata-only method but is shorter and doesn't require hosting any file.
+
   ---
 
-  ## 8. 🛡️ General File Handling Principle
+  ## 9. 🛡️ General File Handling Principle
 
   The DH operates on a safe principle: it never **irreversibly changes your original game files**.
 
@@ -179,7 +239,7 @@
 
   ---
 
-  ## 9. ✅ Verification
+  ## 10. ✅ Verification
 
   Verification status allows you to update your mod instantly, without needing a review from moderation. It also provides a visually appealing tag on your mod's page, which instills more trust from users.
 
@@ -191,7 +251,7 @@
 
   ---
 
-  ## 10. 🎯 Detailed File Replacement Process
+  ## 11. 🎯 Detailed File Replacement Process
 
   Here's how the DH determines **where** and **how** to place your files.
 
