@@ -44,18 +44,19 @@
 
   2. You will be taken to the **Mod Editor**.
 
-  ### Main Fields
+  ### Main Fields (Public mods)
 
   | Field | Description | 
   | ----- | ----- | 
   | **Mod Name** | Unique project name. | 
   | **Author** | Your name/nickname *(required for public mods)*. | 
   | **Short Description** | Up to 200 characters, an engaging text. | 
-  | **Overall Mod Version** | For example: `1.0.0`, `1.1.0`. | 
+  | **GameBanana URL** | Link to your GameBanana's mod page. | 
   | **Icon** | Local path or direct link. | 
   | **Tags** *(public)* | Mod categories. | 
-  | **Game Version** *(public)* | For which version of Deltarune. | 
+  | **Overall Mod Version** | For example: `1.0.0`, `1.1.0`. | 
   | **Full Description Link** *(public)* | Direct link to an `.md` or `.txt` file. | 
+  | **Game Version** *(public)* | For which version of Deltarune. | 
   | **Screenshots** | Up to 10 direct links. | 
 
   ---
@@ -66,7 +67,7 @@
 
   * **DATA/PATCH** (`data.win` or `.xdelta`) - the main game data file.
 
-  * **Additional Archives** (`.zip`, `.rar`) - any other files (sprites, music, scripts) that will be unpacked into the game folder.
+  * **Additional Archives** (`.zip`, `.rar`, `.7zip`) - any other files (sprites, music, scripts) that will be unpacked into the game folder.
 
   💡 Give each group of additional files a unique key (e.g., `music`, `sprites`, `scripts`). This is necessary for proper file version management during updates.
 
