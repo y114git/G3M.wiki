@@ -178,7 +178,7 @@
  4.  Create an archive of this **entire folder**. The `config.json` file will be at the root of the archive, which is correct.
  5.  Upload this archive to a file hosting service that provides **direct download links**.
  
- #### **Manual Archive Structure**
+ #### **Manual Archive Structure (Please NO)**
  If you create the archive manually, it **must** contain a `config.json` file in its root. All other mod files should be placed in subdirectories corresponding to the chapters they modify:
  
  ```
@@ -205,17 +205,29 @@
  ### The Three Link Variants
  
  1.  **Full Archive Link (Most Common):** The link points directly to your complete mod archive. This is the standard method for mods not hosted on DELTAHUB.
+
      ```
      deltahub://[https://github.com/user/repo/releases/download/v1.0/mymod.zip](https://github.com/user/repo/releases/download/v1.0/mymod.zip)
      ```
  
- 2.  **Metadata-Only Link (Smart Install):** For **public mods already in DELTAHUB**. You create an archive containing *only* the `config.json` file of your public mod.
+ 2.  **Metadata-Only Link (Smart Install):** For **public mods already in DELTAHUB**. You create an archive containing *only* the `config.json` file of your public mod that must contain ONLY mod_key:
+
      ```
      deltahub://https://.../mymod_metadata.zip
      ```
+
      When clicked, DH reads the `"mod_key"` and downloads the latest files directly from its own servers. This is perfect for "Install" buttons on external sites, as the link is tiny and always points to the latest version.
+
+Example for config.json in this situation:
+
+```
+{
+  "mod_key": "4a1a21e2cb9a4beb701df1b47eef1a2a4159dff17ce0d51ec01bd4fd0118d71b"
+}
+```
  
  3.  **Direct Hash Link (Smart Install):** The most compact variant for public mods. The link contains only the mod's 64-character hash.
+
      ```
      deltahub://<64-character-mod-hash>
      ```
