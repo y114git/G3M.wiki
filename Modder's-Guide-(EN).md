@@ -44,7 +44,7 @@
 
   2. You will be taken to the **Mod Editor**.
 
-  ### Main Fields (Public mods)
+  ### Main Fields
 
   | Field | Description | 
   | ----- | ----- | 
