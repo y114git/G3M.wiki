@@ -1,4 +1,4 @@
-  # 📚 **DeltaHub** Modder's Guide _([Нужна RU версия?](https://github.com/y114git/DELTAHUB/wiki/Modder's-Guide-(RU)))_
+  # 📚 **DeltaHub** Modder's Guide
 
   Welcome to the guide for creating, editing, and distributing mods through the **DeltaHub** launcher! This document will help you understand:
 
