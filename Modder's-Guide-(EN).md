@@ -1,6 +1,6 @@
-  # 📚 **DeltaHub** Modder's Guide
+  # 📚 **DELTAHUB** Modder's Guide
 
-  Welcome to the guide for creating, editing, and distributing mods through the **DeltaHub** launcher! This document will help you understand:
+  Welcome to the guide for creating, editing, and distributing mods through the **DELTAHUB** (DH)! This document will help you understand:
 
   * How the system works
 
@@ -8,7 +8,7 @@
 
   * How to properly manage projects
 
-  * **Exactly how the launcher replaces game files**
+  * **Exactly how the DH replaces game files**
 
   ---
 
@@ -22,7 +22,7 @@
 
   * **Do not require an internet connection** to create and edit.
 
-  * **Are not displayed** in the general mod search within the launcher.
+  * **Are not displayed** in the general mod search within the DH.
 
   ### **Public Mods**
 
@@ -40,7 +40,7 @@
 
   **Steps:**
 
-  1. In the launcher: `Manage Mods → Create Mod` or `Edit Mod`.
+  1. In the DH: `Manage Mods → Create Mod` or `Edit Mod`.
 
   2. You will be taken to the **Mod Editor**.
 
@@ -78,7 +78,7 @@
 
   **How to create:**
 
-  1. In the launcher: go to the `Patching (XDELTA)` tab.
+  1. In the DH: go to the `Patching (XDELTA)` tab.
 
   2. Navigate to `Create Patch`.
 
@@ -128,13 +128,13 @@
 
   ## 6. 🔄 Mod Updates
 
-  The DeltaHub launcher has a smart update system that saves users' traffic and time.
+  The DeltaHub DH has a smart update system that saves users' traffic and time.
 
-  ### **How to make the launcher update a file?**
+  ### **How to make the DH update a file?**
 
   It's simple: **change the component's version**.
 
-  When you edit your mod, each file (`DATA/PATCH` or additional archive) has its own version field. The launcher compares this version with the one the user already has installed.
+  When you edit your mod, each file (`DATA/PATCH` or additional archive) has its own version field. The DH compares this version with the one the user already has installed.
 
   * **To release an update for a file, simply increase its version number** (e.g., from `1.0.0` to `1.0.1`).
 
@@ -142,11 +142,11 @@
 
   ### **What exactly gets updated?**
 
-  The launcher **does not download the entire mod again**. It only updates the components whose versions have changed.
+  The DH **does not download the entire mod again**. It only updates the components whose versions have changed.
 
   * **Example:** You updated the music in your mod. You re-upload the `music.zip` archive, and in the mod editor, you change the version for this archive from `1.0.0` to `1.1.0`. You do not touch the `data.win` or other archives.
 
-  * **Result:** For a user who has installed your mod, the launcher will see that the `music.zip` version has changed and will download **only that archive**. The other mod files will remain untouched.
+  * **Result:** For a user who has installed your mod, the DH will see that the `music.zip` version has changed and will download **only that archive**. The other mod files will remain untouched.
 
   This system allows you to release small patches and fixes without forcing users to download hundreds of megabytes each time.
 
@@ -164,15 +164,15 @@
 
   ## 8. 🛡️ General File Handling Principle
 
-  The launcher operates on a safe principle: it never **irreversibly changes your original game files**.
+  The DH operates on a safe principle: it never **irreversibly changes your original game files**.
 
-  1. **Creates a backup:** Before launching, the launcher finds all original files that will be affected by the mod and moves them to a temporary backup folder.
+  1. **Creates a backup:** Before launching, the DH finds all original files that will be affected by the mod and moves them to a temporary backup folder.
 
   2. **Applies the mod:** It copies the mod files or applies the patch to the game folder.
 
   3. **Launches the game:** It starts the now-modified version.
 
-  4. **Restores originals:** Immediately after the game closes, the launcher **deletes all mod files** and **returns the original files** from the backup to their places.
+  4. **Restores originals:** Immediately after the game closes, the DH **deletes all mod files** and **returns the original files** from the backup to their places.
 
   🔒 This ensures that the game folder **always returns to its original, clean state**, and mods do not conflict with each other.
 
@@ -192,7 +192,7 @@
 
   ## 10. 🎯 Detailed File Replacement Process
 
-  Here's how the launcher determines **where** and **how** to place your files.
+  Here's how the DH determines **where** and **how** to place your files.
 
   ### **Where are files uploaded?**
 
@@ -206,7 +206,7 @@
     * *Example for macOS:* `~/Library/Application Support/Steam/steamapps/common/DELTARUNE/DELTARUNE.app/Contents/Resources/`
 
   * **For "Chapter 1", "Chapter 2", etc.:**
-    The launcher looks for a special **subfolder for that chapter** inside the root folder (e.g., `chapter2_...`) and places the mod files exactly there.
+    The DH looks for a special **subfolder for that chapter** inside the root folder (e.g., `chapter2_...`) and places the mod files exactly there.
 
   ### **How does the replacement happen?**
 
@@ -214,7 +214,7 @@
 
   #### **Regular files (including `data.win`):**
 
-  1. The launcher determines the target path for the file from your mod.
+  1. The DH determines the target path for the file from your mod.
 
   2. **Backup:** If a file with the same name already exists in the target path (e.g., the original `data.win`), it is moved to a temporary backup folder.
 
@@ -222,11 +222,11 @@
 
   #### **Patches (`.xdelta`):**
 
-  1. The launcher finds the **original, clean `data.win`** in the game folder.
+  1. The DH finds the **original, clean `data.win`** in the game folder.
 
   2. **Backup:** This original file is moved to the backup folder.
 
-  3. **Patching:** The launcher uses your `.xdelta` file to "patch" the original `data.win` from the backup. The result (the now-modified `data.win`) is saved in the game folder.
+  3. **Patching:** The DH uses your `.xdelta` file to "patch" the original `data.win` from the backup. The result (the now-modified `data.win`) is saved in the game folder.
 
   > ⚠️ Your `.xdelta` file is **not copied** into the game; it only serves as an instruction for changing the original file.
 
@@ -234,10 +234,10 @@
 
   1. The archive is unpacked into a temporary directory.
 
-  2. The launcher sequentially processes **each file from your archive**, preserving its folder structure.
+  2. The DH sequentially processes **each file from your archive**, preserving its folder structure.
 
   3. For each file, the same **backup and copying** process is applied as for regular files.
 
   **In simpler terms**, if you uploaded an archive with extra files for Chapter 3, ALL the contents of that archive will be safely copied into the Chapter 3 folder, just as if you had opened the archive, selected all files, and dragged them with the mouse into the `chapter3_` folder.
 
-  **An important note:** The launcher **does not overwrite entire folders**. It operates at the file level. If the game has a `sprites` folder and your mod has an archive with a `sprites` folder, their contents will be **merged**. Files with the same names will be replaced by the files from the mod, and unique files (from both the game and the mod) will remain in their places. **Nothing is deleted**, only replaced or added.
+  **An important note:** The DH **does not overwrite entire folders**. It operates at the file level. If the game has a `sprites` folder and your mod has an archive with a `sprites` folder, their contents will be **merged**. Files with the same names will be replaced by the files from the mod, and unique files (from both the game and the mod) will remain in their places. **Nothing is deleted**, only replaced or added.
