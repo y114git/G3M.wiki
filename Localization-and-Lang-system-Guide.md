@@ -64,9 +64,9 @@ Each language file must contain a `metadata` object at the top level. This objec
 {
   "metadata": {
     "language_name": "English",
-    "qt_translation": "qtbase_en",
-    "font": "DeterminationSansWeb.ttf",
-    "version": "1.0.0"
+    "qt_translation": "qtbase_en",
+    "font": "DeterminationSansWeb.ttf",
+    "version": "1.0.0"
   },
   "ui": {
     "...": "..."
