@@ -51,7 +51,7 @@
   | **Mod Name** | Unique project name. | 
   | **Author** | Your name/nickname *(required for public mods)*. | 
   | **Short Description** | Up to 200 characters, an engaging text. | 
-  | **GameBanana URL** | Link to your GameBanana's mod page. | 
+  | **External URL** | A link to your mod's main page (e.g., on GameBanana, itch.io, ModDB). *Must be a webpage, not a download.* | 
   | **Icon** | Local path or direct link. | 
   | **Tags** *(public)* | Mod categories. | 
   | **Overall Mod Version** | For example: `1.0.0`, `1.1.0`. | 
