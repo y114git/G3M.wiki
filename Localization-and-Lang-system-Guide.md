@@ -66,6 +66,7 @@ Each language file must contain a `metadata` object at the top level. This objec
     "language_name": "English",
     "qt_translation": "qtbase_en",
     "font": "DeterminationSansWeb.ttf"
+    "version": "1.0.0"
   },
   "ui": {
     "...": "..."
@@ -76,6 +77,7 @@ Each language file must contain a `metadata` object at the top level. This objec
 - `language_name`: (Required) The name of the language as it will appear in the settings dropdown menu.
 - `qt_translation`: (Required) The name of the Qt framework's own translation file. This translates standard dialog buttons like "OK", "Cancel", "Yes", etc. For most languages, this will be `qtbase_xx`, where `xx` is the two-letter language code (e.g., `qtbase_de` for German, `qtbase_fr` for French).
 - `font`: (Optional) The filename of a custom font to be used with your language. If omitted, the launcher's default font will be used.
+- `version`: (For default languages) A version string (e.g., `"1.0.0"`). This is used by the launcher to manage updates to the default language files. See the "Versioning" section below for crucial details.
 
 ## Working with Fonts
 
@@ -110,7 +112,18 @@ The launcher will automatically load the specified font when your language is se
 1.  Navigate to the language directory.
 2.  Open the `lang_xx.json` file for the language you want to edit.
 3.  Make your changes and save the file.
-4.  Refresh/Restart the launcher to see your changes.
+4.  Refresh/Restart the launcher to see your changes. **See the important note on versioning below!**
+
+## Versioning and Editing Official Files
+
+Default language files that come bundled with DELTAHUB (like English, Russian, etc.) now include a `version` key in their metadata.
+
+This system is crucial for ensuring that when DELTAHUB updates, it can provide all users with the latest official translations and prevent issues caused by outdated or modified files.
+
+**Here's what you need to know:**
+- **If you manually edit an official language file, you MUST also increase its version number** (e.g., from `"1.0.0"` to `"1.0.1"`).
+- If you don't, the launcher will see that the version of your edited file is older than or the same as its internal copy and **will automatically restore the original file**, overwriting your changes.
+- This versioning system **does not apply** to new, custom language files you create yourself (e.g., a new `lang_es.json`). You do not need to add a `version` key to them _(But you can)_.
 
 ## Keeping Translations Up-to-Date
 
