@@ -45,6 +45,7 @@ This makes it easy to find related strings and understand their context.
 Some strings need to include dynamic data, like a username or a number. These are handled with placeholders using curly braces `{}`.
 
 **JSON file (`lang_en.json`):**
+
 ```json
 {
   "errors": {
@@ -82,12 +83,14 @@ Each language file must contain a `metadata` object at the top level. This objec
 ## Working with Fonts
 
 ### Why Use a Custom Font?
+
 Some languages have characters that are not supported by the default "Determination Sans" font. Providing a custom font ensures that all text is readable and stylistically appropriate.
 
 ### How to Add a Font
-1.  Choose a font file (formats like `.ttf` or `.otf` are best).
-2.  Place the font file **in the exact same `lang` directory** as your `lang_xx.json` file.
-3.  Update the `font` property in your `metadata` to be the **exact filename** of the font (e.g., `"font": "MyCustomFont.ttf"`).
+
+1. Choose a font file (formats like `.ttf` or `.otf` are best).
+2. Place the font file **in the exact same `lang` directory** as your `lang_xx.json` file.
+3. Update the `font` property in your `metadata` to be the **exact filename** of the font (e.g., `"font": "MyCustomFont.ttf"`).
 
 The launcher will automatically load the specified font when your language is selected.
 
@@ -96,22 +99,24 @@ The launcher will automatically load the specified font when your language is se
 ## Step-by-Step Guide
 
 ### How to Add a New Language
-1.  Navigate to the language directory on your system (see "File Structure" above).
-2.  Make a copy of `lang_en.json` (the English file is the most complete template).
-3.  Rename your new file to `lang_xx.json`, where `xx` is the standard two-letter ISO 639-1 code for your language (e.g., `es` for Spanish, `de` for German).
-4.  Open your new JSON file in a text editor.
-5.  **Edit the `metadata`:**
-    -   Change `language_name` to the native name of your language.
-    -   Update `qt_translation` to match your language code.
-    -   If you're using a custom font, add the `font` key and filename.
-6.  Translate all the string values in the file. Be careful not to change the keys or the placeholders (`{variable_name}`).
-7.  If using a custom font, place the font file in the `lang` directory.
-8.  Restart DELTAHUB. Your language should now appear in the Settings dropdown!
+
+1. Navigate to the language directory on your system (see "File Structure" above).
+2. Make a copy of `lang_en.json` (the English file is the most complete template).
+3. Rename your new file to `lang_xx.json`, where `xx` is the standard two-letter ISO 639-1 code for your language (e.g., `es` for Spanish, `de` for German).
+4. Open your new JSON file in a text editor.
+5. **Edit the `metadata`:**
+    - Change `language_name` to the native name of your language.
+    - Update `qt_translation` to match your language code.
+    - If you're using a custom font, add the `font` key and filename.
+6. Translate all the string values in the file. Be careful not to change the keys or the placeholders (`{variable_name}`).
+7. If using a custom font, place the font file in the `lang` directory.
+8. Restart DELTAHUB. Your language should now appear in the Settings dropdown!
 
 ### How to Modify an Existing Language
-1.  Navigate to the language directory.
-2.  Open the `lang_xx.json` file for the language you want to edit.
-3.  Make your changes and save the file.
+
+1. Navigate to the language directory.
+2. Open the `lang_xx.json` file for the language you want to edit.
+3. Make your changes and save the file.
 4.  Refresh/Restart the launcher to see your changes. **See the important note on versioning below!**
 
 ## Versioning and Editing Official Files
@@ -121,6 +126,7 @@ Default language files that come bundled with DELTAHUB (like English, Russian, e
 This system is crucial for ensuring that when DELTAHUB updates, it can provide all users with the latest official translations and prevent issues caused by outdated or modified files.
 
 **Here's what you need to know:**
+
 - **If you manually edit an official language file, you MUST also increase its version number** (e.g., from `"1.0.0"` to `"1.0.1"`).
 - If you don't, the launcher will see that the version of your edited file is older than or the same as its internal copy and **will automatically restore the original file**, overwriting your changes.
 - This versioning system **does not apply** to new, custom language files you create yourself (e.g., a new `lang_es.json`). You do not need to add a `version` key to them _(But you can)_.
