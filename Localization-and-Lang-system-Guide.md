@@ -1,6 +1,6 @@
 # DELTAHUB Localization Guide
 
-Welcome, translators (or just fun seekers)! Thank you for your interest in helping to make DELTAHUB accessible to more users around the world. This guide will walk you through the process of adding a new language or updating an existing one.
+Welcome, translators! Thank you for your interest in helping to make DELTAHUB accessible to more users around the world. This guide will walk you through the process of adding a new language or customizing an existing one.
 
 ## How It Works: The Basics
 
@@ -10,13 +10,13 @@ If a key is not found in the current language, the system will automatically fal
 
 ## File Structure
 
-Language files are located in a specific directory depending on your operating system. The launcher first looks in a user-specific folder, which is the correct place to add your own translations.
+Language files are located in a user-specific directory depending on your operating system:
 
-- **Windows:** `%LOCALAPPDATA%\\DELTAHUB\\lang`
+- **Windows:** `%LOCALAPPDATA%\DELTAHUB\lang`
 - **macOS:** `~/Library/Application Support/DELTAHUB/lang`
 - **Linux:** `~/.local/share/DELTAHUB/lang`
 
-The launcher also bundles default languages internally, which are copied to this user directory on first run to serve as templates.
+DELTAHUB bundles default languages internally (English, Russian, Chinese). On first run, these are copied to your user directory. The application will automatically keep these files synchronized with updates while preserving your customizations (see "Protected Keys" below).
 
 ## The Language File: `lang_xx.json`
 
@@ -66,8 +66,7 @@ Each language file must contain a `metadata` object at the top level. This objec
   "metadata": {
     "language_name": "English",
     "qt_translation": "qtbase_en",
-    "font": "DeterminationSansWeb.ttf",
-    "version": "1.0.0"
+    "font": "DeterminationSansWeb.ttf"
   },
   "ui": {
     "...": "..."
@@ -78,7 +77,44 @@ Each language file must contain a `metadata` object at the top level. This objec
 - `language_name`: (Required) The name of the language as it will appear in the settings dropdown menu.
 - `qt_translation`: (Required) The name of the Qt framework's own translation file. This translates standard dialog buttons like "OK", "Cancel", "Yes", etc. For most languages, this will be `qtbase_xx`, where `xx` is the two-letter language code (e.g., `qtbase_de` for German, `qtbase_fr` for French).
 - `font`: (Optional) The filename of a custom font to be used with your language. If omitted, the launcher's default font will be used.
-- `version`: (For default languages) A version string (e.g., `"1.0.0"`). This is used by the launcher to manage updates to the default language files. See the "Versioning" section below for crucial details.
+
+### 4. Protected Keys (Customization)
+
+**NEW FEATURE:** You can now protect specific keys from being overwritten by updates using the underscore (`_`) prefix.
+
+When DELTAHUB updates, it automatically synchronizes language files to add new keys and remove obsolete ones. However, if you want to customize a specific value and prevent it from being overwritten, simply add an underscore before the key name:
+
+```json
+{
+  "metadata": {
+    "language_name": "English",
+    "_font": "MyCustomFont.ttf"
+  }
+}
+```
+
+In this example, the `_font` key is protected. Even if the bundled language file updates the `font` value, your `_font` will remain unchanged. The application will use `_font` as if it were `font`.
+
+**How it works:**
+
+- Protected keys (with `_` prefix) are never modified by updates
+- The application checks for `_keyname` first, then falls back to `keyname`
+- This works for **any key** in the language file, not just metadata
+- Useful for customizing fonts, translations, or any other values you don't want to lose
+
+**Example use cases:**
+
+```json
+{
+  "metadata": {
+    "_font": "MyPreferredFont.ttf",
+    "_language_name": "English (My Custom Variant)"
+  },
+  "ui": {
+    "_settings_title": "My Custom Settings Title"
+  }
+}
+```
 
 ## Working with Fonts
 
@@ -112,30 +148,36 @@ The launcher will automatically load the specified font when your language is se
 7. If using a custom font, place the font file in the `lang` directory.
 8. Restart DELTAHUB. Your language should now appear in the Settings dropdown!
 
-### How to Modify an Existing Language
+### How to Customize an Existing Language
 
-1. Navigate to the language directory.
-2. Open the `lang_xx.json` file for the language you want to edit.
-3. Make your changes and save the file.
-4.  Refresh/Restart the launcher to see your changes. **See the important note on versioning below!**
+1. Navigate to the language directory on your system (see "File Structure" above).
+2. Open the `lang_xx.json` file for the language you want to customize.
+3. To protect your changes from being overwritten by updates:
+   - Add an underscore (`_`) before the key name you want to customize
+   - Example: Change `"font": "default.ttf"` to `"_font": "MyFont.ttf"`
+4. Make your changes and save the file.
+5. Restart DELTAHUB to see your changes.
 
-## Versioning and Editing Official Files
+**Important:** Without the `_` prefix, your changes to official language files will be overwritten when DELTAHUB updates. Use the underscore prefix for any customizations you want to keep!
 
-Default language files that come bundled with DELTAHUB (like English, Russian, etc.) now include a `version` key in their metadata.
+## Automatic Updates
 
-This system is crucial for ensuring that when DELTAHUB updates, it can provide all users with the latest official translations and prevent issues caused by outdated or modified files.
+DELTAHUB automatically keeps language files up-to-date:
 
-**Here's what you need to know:**
+- **New keys** are automatically added to your language files when DELTAHUB updates
+- **Obsolete keys** are automatically removed
+- **Protected keys** (with `_` prefix) are never touched
+- **Category removal**: If an entire category is removed from the internal language file, all keys in that category (even protected ones with `_`) will be removed from your file
 
-- **If you manually edit an official language file, you MUST also increase its version number** (e.g., from `"1.0.0"` to `"1.0.1"`).
-- If you don't, the launcher will see that the version of your edited file is older than or the same as its internal copy and **will automatically restore the original file**, overwriting your changes.
-- This versioning system **does not apply** to new, custom language files you create yourself (e.g., a new `lang_es.json`). You do not need to add a `version` key to them _(But you can)_.
+This means you don't need to manually update your language files when new versions of DELTAHUB are released. The synchronization happens automatically, and your customizations (protected with `_`) are preserved.
 
-## Keeping Translations Up-to-Date
+## Contributing Translations
 
-The project is actively developed, and new text strings may be added over time. The `lang_xx.json` files in the project's repository is the source of truth.
+The project is actively developed, and new text strings are added over time. The official language files are located in the project repository at `src/assets/lang/`.
 
-To see what's new, you can monitor the commit history for changes to `src/localization/lang/lang_xx.json`. When new keys are added, you can copy them into your language file and provide the translation.
+**For translators:** Thanks to the automatic synchronization system, you don't need to manually track changes. When DELTAHUB updates, new keys will automatically be added to your language file (in English), and you can translate them at your convenience.
+
+If you want to see what's new, you can monitor the commit history for changes to `src/assets/lang/lang_xx.json` in the repository.
 
 ## Submitting Your Translation
 
