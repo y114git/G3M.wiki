@@ -158,7 +158,7 @@ The launcher will automatically load the specified font when your language is se
 4. Make your changes and save the file.
 5. Restart DELTAHUB to see your changes.
 
-**Important:** Without the `_` prefix, your changes to official language files will be overwritten when DELTAHUB updates. Use the underscore prefix for any customizations you want to keep!
+**Important:** Without the `_` prefix, your changes to official language files will be overwritten when DELTAHUB updates/refreshes. Use the underscore prefix for any customizations you want to keep!
 
 ## Automatic Updates
 
