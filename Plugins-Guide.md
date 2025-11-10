@@ -49,7 +49,7 @@ There are three ways to install plugins in DELTAHUB:
 
 1. Open DELTAHUB and navigate to the **Plugins** tab (after the Library tab)
 2. Click the **"Search Plugins"** button at the top
-3. This will open the plugins directory page in your browser
+3. This will open the plugins list page in your browser
 4. Download a plugin archive (ZIP, 7Z, RAR, TAR.GZ, or LZMA)
 5. Use **Method 2** or **Method 3** to install it
 
@@ -572,12 +572,12 @@ To publish your plugin for all DELTAHUB users to discover:
 
 1. **Upload your plugin archive** to a file hosting service (GitHub Releases, Dropbox, Google Drive, etc.)
 2. **Get a direct download link** to the archive
-3. **Create a Pull Request** to the [DELTAHUB Plugins Directory](https://github.com/y114git/ylauncherdata/blob/main/PLUGINS.md):
+3. **Create a Pull Request** to the [DELTAHUB Plugins List](https://github.com/y114git/ylauncherdata/blob/main/PLUGINS.md):
    - Fork the `ylauncherdata` repository
    - Edit `PLUGINS.md` and add your plugin information following the format specified in the file
    - Include: plugin name, description, version, author, download link, and other required information
    - Submit a Pull Request
-   - Once approved, your plugin will appear in the official plugins directory
+   - Once approved, your plugin will appear in the official plugins list
 
 **Note:** The `PLUGINS.md` file contains detailed instructions on the required format and information for plugin submissions.
 
@@ -666,7 +666,7 @@ def on_tab_open(main_app_instance):
 ## 📚 Additional Resources
 
 - **Example Plugins:** Check the `plugins_example` folder in the DELTAHUB repository
-- **Plugin Directory:** Visit the plugins directory page (link in the Plugins tab)
+- **Plugin List:** Visit the plugins list page (link in the Plugins tab)
 - **Issues:** Report plugin-related issues on the DELTAHUB GitHub issues page
 - **Community:** Join the DELTAHUB Discord or Telegram for plugin development discussions
 
