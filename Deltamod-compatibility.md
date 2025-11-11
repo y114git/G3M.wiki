@@ -20,7 +20,7 @@ At its core, DELTAHUB works by converting Deltamod packages into its native form
 
 1. **Reads Metadata:** It parses `_deltamodInfo.json` to get the mod's name, author, version, and other details.
 2. **Analyzes Patches:** It reads `modding.xml` to understand which files belong to which chapter and how they should be applied (e.g., as an xdelta patch or a direct file replacement).
-3. **Creates a DELTAHUB Package:** It reorganizes the files into the standard DELTAHUB mod structure (with separate folders for each chapter) and generates a `config.json` file that the launcher can understand.
+3. **Creates a DELTAHUB Package:** It reorganizes the files into the standard DELTAHUB mod structure (with separate folders for each chapter) and generates a `mod_config.json` file that the launcher can understand.
 4. **Installs the Mod:** The newly converted mod appears in your library just like any other native DELTAHUB mod.
 
 This entire process is automatic and requires no extra steps from the user.
@@ -73,7 +73,7 @@ When you click a link like this, DELTAHUB will:
 3. Verify it's a valid Deltamod by looking for `_deltamodInfo.json`.
 4. Convert and install it.
 
-**Note:** DELTAHUB will first attempt to install the archive as a plugin (if it contains `main.py`). If that fails, it will attempt to install it as a Deltamod or DELTAHUB mod.
+**Note:** DELTAHUB will first attempt to install the archive as a plugin (if it contains `plugin_init.py`). If that fails, it will attempt to install it as a Deltamod or DELTAHUB mod.
 
 ### Method 3: Deltamod Redirect Archive
 
@@ -83,16 +83,16 @@ This format is designed for platforms that might serve a small "downloader" file
 deltahub://https://example.com/path/to/deltamod-redirect.zip
 ```
 
-This redirect archive must contain **only one file**: `config.json`.
+This redirect archive must contain **only one file**: `mod_config.json`.
 
 **Structure of `deltamod-redirect.zip`:**
 
 ```text
 deltamod-redirect.zip/
-└── config.json
+└── mod_config.json
 ```
 
-**Contents of `config.json`:**
+**Contents of `mod_config.json`:**
 
 ```json
 {
@@ -103,7 +103,7 @@ deltamod-redirect.zip/
 When you click a link like this, DELTAHUB will:
 
 1. Download the initial `deltamod-redirect.zip`.
-2. Unpack it and read the `config.json`.
+2. Unpack it and read the `mod_config.json`.
 3. Find the `"dm_url"` and download the final mod archive (`the-real-mod.zip`) from that new URL.
 4. Proceed to convert and install the final mod archive.
 
@@ -136,7 +136,7 @@ By adhering to the standard, your mod will be seamlessly compatible with both De
 2. **Parsing:** The `_deltamodInfo.json` file is parsed to extract mod metadata (name, author, version, etc.).
 3. **File Analysis:** The `modding.xml` file is read to determine which files belong to which chapters and how they should be applied.
 4. **Reorganization:** Files are reorganized into DELTAHUB's standard structure (separate folders for each chapter).
-5. **Config Generation:** A `config.json` file is generated with all the necessary information for DELTAHUB to manage the mod.
+5. **Config Generation:** A `mod_config.json` file is generated with all the necessary information for DELTAHUB to manage the mod.
 6. **Cleanup:** Original Deltamod archives are removed after successful conversion.
 
 ### Supported Archive Formats

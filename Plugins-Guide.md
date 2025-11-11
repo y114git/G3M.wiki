@@ -75,7 +75,7 @@ Some plugins support one-click installation via `deltahub://` URLs:
 
 1. Click a `deltahub://{URL}` link (e.g., in a browser or document)
 2. DELTAHUB will automatically download and install the plugin
-3. The plugin will be validated (checked for `main.py`)
+3. The plugin will be validated (checked for `plugin_init.py`)
 4. If valid, it will be installed; otherwise, installation will fail gracefully
 
 **Example:** `deltahub://https://example.com/plugin.zip`
@@ -115,7 +115,7 @@ Plugins can have three statuses:
 
 - **🟢 Enabled**: Plugin is active and working
 - **🟠 Disabled**: Plugin is installed but not active (won't execute hooks or show tabs)
-- **🔴 Broken**: Plugin has errors (e.g., missing `main.py`, syntax errors, import errors)
+- **🔴 Broken**: Plugin has errors (e.g., missing `plugin_init.py`, syntax errors, import errors)
 
 Broken plugins display an error message that can help you diagnose the issue.
 
@@ -124,7 +124,7 @@ Broken plugins display an error message that can help you diagnose the issue.
 #### Plugin Not Showing Up
 
 - Check if the plugin archive was extracted correctly
-- Ensure `main.py` exists in the plugin folder
+- Ensure `plugin_init.py` exists in the plugin folder
 - Check the plugin status (may be broken)
 - Try disabling and re-enabling the plugin
 
@@ -155,11 +155,11 @@ To create a plugin for DELTAHUB, you need:
 
 ### Plugin Structure
 
-A plugin is a folder containing at least one file: `main.py`. The folder structure should look like this:
+A plugin is a folder containing at least one file: `plugin_init.py`. The folder structure should look like this:
 
 ```
 your_plugin_name/
-├── main.py          # Required: Main plugin file
+├── plugin_init.py   # Required: Main plugin file
 ├── _icon.png        # Optional: Plugin icon (80x80 recommended)
 ├── ui.py            # Optional: Additional UI code
 └── other_files...   # Optional: Any other files your plugin needs
@@ -169,7 +169,7 @@ The plugin folder name becomes the plugin's internal identifier, so use a unique
 
 ### Plugin Metadata
 
-Every plugin must define the following metadata in `main.py`:
+Every plugin must define the following metadata in `plugin_init.py`:
 
 #### Required Fields
 
@@ -182,17 +182,23 @@ DESCRIPTION = "Your plugin description" # Single-line description
 #### Optional Fields
 
 ```python
-TAB_HIDE = False  # Set to True to hide the plugin tab (for background-only plugins)
+PLUGIN_ID = "your_plugin_id"  # Unique plugin identifier (used for config prefixes). If not provided, plugin folder name is used
+AUTHOR = "Author Name"        # Plugin author (optional, displayed in plugin plaque)
+TAB_HIDE = False              # Set to True to hide the plugin tab (for background-only plugins)
 ```
 
 **Example:**
 
 ```python
-PLUGIN_NAME = "my_plugin_name"
+PLUGIN_ID = "my_plugin"       # Unique identifier for this plugin
+PLUGIN_NAME = "my_plugin_name"  # Localization key for display name
 VERSION = "1.0.0"
+AUTHOR = "Your Name"          # Optional
 DESCRIPTION = "A plugin that does something amazing"
 TAB_HIDE = False  # Show tab in UI
 ```
+
+**Note:** If `PLUGIN_ID` is not specified, the plugin folder name will be used as the identifier. `PLUGIN_ID` is used for configuration prefixes and should be unique across all plugins.
 
 ### Localization
 
@@ -214,14 +220,19 @@ LANG_RU = {
 
 **Accessing translations in your plugin:**
 
+Translations are automatically prefixed with your plugin ID. When accessing translations, you should use the prefixed key format:
+
 ```python
 def on_tab_open(main_app_instance):
     tr = main_app_instance.lang_manager.get_text
-    message = tr("your_message_key")
-    # Use the translated message
+    # Use prefixed key: plugin_id.key_name
+    message = tr("your_plugin_id.your_message_key")
+    # Or use the plugin-specific translation function
+    plugin_tr = main_app_instance.lang_manager.get_plugin_tr("your_plugin_id")
+    message = plugin_tr("your_message_key")  # Automatically prefixed
 ```
 
-DELTAHUB automatically loads your plugin's translations when the plugin is loaded.
+**Note:** DELTAHUB automatically loads your plugin's translations when the plugin is loaded. The translations are merged into the main translation system with your plugin ID as a prefix, ensuring no conflicts with other plugins or the main application.
 
 ### UI Plugins
 
@@ -373,7 +384,23 @@ The hooks are executed in this order during a game session:
 
 ### Plugin API
 
-Plugins can access DELTAHUB functionality through the `main_app_instance` parameter. For safer and more controlled access, plugins can also use the `PluginAPI` class, which is automatically created for each loaded plugin and available through `main_app_instance.plugin_api` (when the plugin's tab is open) or can be accessed via the plugin's API instance stored in the plugin manager.
+Plugins can access DELTAHUB functionality through the `main_app_instance` parameter. For safer and more controlled access, plugins can also use the `PluginAPI` class, which is automatically created for each loaded plugin.
+
+**Accessing PluginAPI:**
+
+The `PluginAPI` instance is available through the plugin's API instance stored in the plugin manager. When a plugin's tab is open, you can access it via `main_app_instance.plugin_api` (if available), or you can access it through the plugin manager:
+
+```python
+def on_tab_open(main_app_instance):
+    # Access PluginAPI through plugin manager
+    plugin_manager = main_app_instance.plugin_manager
+    plugin_api = plugin_manager.get_plugin_api("your_plugin_id")
+    
+    if plugin_api:
+        # Use PluginAPI methods
+        config_value = plugin_api.get_config("my_setting", "default")
+        plugin_api.set_config("my_setting", "new_value")
+```
 
 **Note:** Currently, plugins primarily access functionality through `main_app_instance`, but `PluginAPI` provides additional helper methods for configuration management and safer access patterns.
 
@@ -550,16 +577,16 @@ See the `plugins_example` folder in the DELTAHUB repository for more complete ex
 #### Creating a Plugin Archive
 
 1. Create a folder with your plugin files
-2. Ensure `main.py` is in the root of the folder
+2. Ensure `plugin_init.py` is in the root of the folder
 3. Compress the folder into a ZIP, 7Z, RAR, TAR.GZ, or LZMA archive
-4. The archive should extract to a folder containing `main.py`
+4. The archive should extract to a folder containing `plugin_init.py`
 
 **Structure example:**
 
 ```
 my_plugin.zip
 └── my_plugin/
-    ├── main.py
+    ├── plugin_init.py
     ├── _icon.png
     └── other_files...
 ```
@@ -613,9 +640,34 @@ Plugins can have custom icons displayed in the plugin list:
 
 ### Plugin Configuration
 
-Plugins can store configuration in DELTAHUB's local config. However, the recommended approach is to store configuration directly in `main.py` as module-level variables, as requested by the DELTAHUB architecture.
+Plugins can store configuration in DELTAHUB's local config. There are two recommended approaches:
 
-For persistent configuration, you can access the settings manager:
+#### Method 1: Using PluginAPI (Recommended)
+
+The `PluginAPI` class provides convenient methods for managing plugin configuration:
+
+```python
+def on_tab_open(main_app_instance):
+    plugin_manager = main_app_instance.plugin_manager
+    plugin_api = plugin_manager.get_plugin_api("your_plugin_id")
+    
+    if plugin_api:
+        # Read config
+        my_setting = plugin_api.get_config("my_setting", "default_value")
+        
+        # Write config
+        plugin_api.set_config("my_setting", "new_value")
+```
+
+**Benefits:**
+
+- Configuration is automatically prefixed with your plugin ID
+- No need to manually save configuration
+- Isolated from other plugins' configuration
+
+#### Method 2: Direct Access to Settings Manager
+
+For more advanced use cases, you can access the settings manager directly:
 
 ```python
 def on_tab_open(main_app_instance):
@@ -630,6 +682,8 @@ def on_tab_open(main_app_instance):
     settings_manager.write_local_config()
 ```
 
+**Note:** For simple configuration, storing values directly in `main.py` as module-level variables is also acceptable, as requested by the DELTAHUB architecture.
+
 ---
 
 ## 🔧 Technical Details
@@ -638,14 +692,16 @@ def on_tab_open(main_app_instance):
 
 1. DELTAHUB scans the `plugins` directory
 2. Archives (ZIP, 7Z, etc.) are automatically extracted to folders
-3. Each folder is checked for `main.py`
-4. `main.py` is loaded as a Python module
-5. Metadata (PLUGIN_NAME, VERSION, DESCRIPTION) is extracted
-6. Localization dictionaries (LANG_EN, LANG_RU, etc.) are registered
-7. Hooks (on_after_game_launch, on_before_game_exit) are registered
-8. UI functions (on_tab_open, page_init) are registered
-9. Plugin tab is added to the interface (if TAB_HIDE is False)
-10. Plugin is marked as enabled/disabled based on user settings
+3. Each folder is checked for `plugin_init.py`
+4. `plugin_init.py` is loaded as a Python module
+5. Metadata (PLUGIN_ID, PLUGIN_NAME, VERSION, DESCRIPTION, AUTHOR) is extracted
+6. Plugin ID is determined: uses `PLUGIN_ID` if provided, otherwise uses folder name
+7. Localization dictionaries (LANG_EN, LANG_RU, etc.) are registered with plugin ID prefix
+8. PluginAPI instance is created for the plugin (if app_window is available)
+9. Hooks (on_before_game_launch, on_after_game_launch, on_before_game_exit, on_after_game_exit) are registered
+10. UI functions (on_tab_open, page_init) are registered
+11. Plugin tab is added to the interface (if TAB_HIDE is False)
+12. Plugin is marked as enabled/disabled based on user settings
 
 ### Plugin Isolation
 

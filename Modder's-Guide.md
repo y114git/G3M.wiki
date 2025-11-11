@@ -25,7 +25,7 @@ Welcome to the comprehensive guide for creating, editing, and distributing mods 
     - [Preparing the Mod Archive](#preparing-the-mod-archive)
       - [The Easiest Method (Recommended)](#the-easiest-method-recommended)
       - [Manual Archive Structure](#manual-archive-structure)
-      - [`config.json` Essentials for External Download](#configjson-essentials-for-external-download)
+      - [`mod_config.json` Essentials for External Download](#mod_configjson-essentials-for-external-download)
     - [Link Variants](#link-variants)
   - [🛡️ General File Handling Principle](#️-general-file-handling-principle)
   - [✅ Verification](#-verification)
@@ -184,16 +184,16 @@ Regardless of the link variant, the foundation is a correctly structured archive
 1. Use the DELTAHUB Mod Editor to create your mod as a **Local Mod**. Fill in all the details and add all the necessary files from your computer.
 2. Save the mod.
 3. Find the mod's folder inside your DELTAHUB user data directory (`.../DELTAHUB/mods/<mod_name>`).
-4. Create an archive of this **entire folder**. The `config.json` file will be at the root of the archive, which is correct.
+4. Create an archive of this **entire folder**. The `mod_config.json` file will be at the root of the archive, which is correct.
 5. Upload this archive to a file hosting service that provides **direct download links**.
 
 #### Manual Archive Structure
 
-If you create the archive manually, it **must** contain a `config.json` file in its root. All other mod files should be placed in subdirectories corresponding to the chapters they modify:
+If you create the archive manually, it **must** contain a `mod_config.json` file in its root. All other mod files should be placed in subdirectories corresponding to the chapters they modify:
 
 ```text
 my_mod_archive.zip
-├── config.json
+├── mod_config.json
 ├── icon.png (optional)
 ├── demo/
 │   └── data.win
@@ -204,7 +204,7 @@ my_mod_archive.zip
     └── music.zip
 ```
 
-#### `config.json` Essentials for External Download
+#### `mod_config.json` Essentials for External Download
 
 This file tells DELTAHUB everything about your mod. The Mod Editor generates it for you, but if you create it manually, pay attention to these fields:
 
@@ -221,7 +221,7 @@ This file tells DELTAHUB everything about your mod. The Mod Editor generates it 
    deltahub://https://github.com/user/repo/releases/download/v1.0/mymod.zip
    ```
 
-2. **Metadata-Only Link (Smart Install):** For **public mods already in DELTAHUB**. You create an archive containing *only* the `config.json` file of your public mod that must contain ONLY `mod_key`:
+2. **Metadata-Only Link (Smart Install):** For **public mods already in DELTAHUB**. You create an archive containing *only* the `mod_config.json` file of your public mod that must contain ONLY `mod_key`:
 
    ```text
    deltahub://https://.../mymod_metadata.zip
@@ -229,7 +229,7 @@ This file tells DELTAHUB everything about your mod. The Mod Editor generates it 
 
    When clicked, DELTAHUB reads the `"mod_key"` and downloads the latest files directly from its own servers. This is perfect for "Install" buttons on external sites, as the link is tiny and always points to the latest version.
 
-   Example for `config.json` in this situation:
+   Example for `mod_config.json` in this situation:
 
    ```json
    {
@@ -245,7 +245,7 @@ This file tells DELTAHUB everything about your mod. The Mod Editor generates it 
 
    This works identically to the metadata-only method but is shorter and doesn't require hosting any file.
 
-**Note:** DELTAHUB also supports plugin installation via `deltahub://` URLs. If the archive contains a `main.py` file, it will be installed as a plugin instead of a mod.
+**Note:** DELTAHUB also supports plugin installation via `deltahub://` URLs. If the archive contains a `plugin_init.py` file, it will be installed as a plugin instead of a mod.
 
 ---
 
