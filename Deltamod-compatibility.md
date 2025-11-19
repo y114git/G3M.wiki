@@ -126,6 +126,7 @@ To ensure your Deltamod works perfectly with DELTAHUB, follow the official **Del
   - **`mod_config.json` `icon` field**: You can specify an icon using the `icon` field in `mod_config.json`. This can be:
     - A direct URL (e.g., `"https://example.com/icon.png"`)
     - A relative path within the mod folder (e.g., `"icon.png"` or `"icons/icon.png"`)
+    - **Absolute paths are not allowed** for security reasons
   - **`_icon.png`**: For backward compatibility, if the `icon` field is not specified or the specified icon cannot be loaded, DELTAHUB will look for `_icon.png` in the mod folder. It should be a 1:1 aspect ratio image.
 
 By adhering to the standard, your mod will be seamlessly compatible with both Deltamod and DELTAHUB, reaching a wider audience without any extra work.

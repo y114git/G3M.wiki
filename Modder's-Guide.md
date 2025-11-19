@@ -74,7 +74,7 @@ Welcome to the comprehensive guide for creating, editing, and distributing mods 
 | **Author** | Your name/nickname *(required for public mods)*. |
 | **Short Description** | Up to 200 characters, an engaging text. |
 | **External URL** | A link to your mod's main page (e.g., on GameBanana, itch.io, ModDB). *Must be a webpage, not a download.* |
-| **Icon** | Local path, direct link (URL), or relative path within mod folder (e.g., `icon.png` or `icons/icon.png`). The icon can be specified in `mod_config.json` using the `icon` field. If not specified or if the specified icon cannot be loaded, the program will fall back to looking for `_icon.png` in the mod folder. |
+| **Icon** | Direct link (URL) or relative path within mod folder (e.g., `icon.png` or `icons/icon.png`). Absolute paths are not allowed for security reasons. The icon can be specified in `mod_config.json` using the `icon` field. If not specified or if the specified icon cannot be loaded, the program will fall back to looking for `_icon.png` in the mod folder. |
 | **Tags** *(public)* | Mod categories. |
 | **Overall Mod Version** | For example: `1.0.0`, `1.1.0`. |
 | **Full Description Link** *(public)* | Direct link to an `.md` or `.txt` file. |
@@ -213,6 +213,7 @@ This file tells DELTAHUB everything about your mod. The Mod Editor generates it 
 - `"icon"`: The icon for the mod. Can be:
   - A direct URL (e.g., `"https://example.com/icon.png"`)
   - A relative path within the mod folder (e.g., `"icon.png"` or `"icons/icon.png"`)
+  - **Absolute paths are not allowed** for security reasons
   - If not specified or if the specified icon cannot be loaded, DELTAHUB will look for `_icon.png` in the mod folder (backward compatibility).
 - `"files"`: An object detailing files for each chapter. Paths inside are relative to their chapter folder (e.g., `data.win`, not `chapter_1/data.win`).
 
