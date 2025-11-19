@@ -122,7 +122,11 @@ To ensure your Deltamod works perfectly with DELTAHUB, follow the official **Del
 - **`modding.xml`**: DELTAHUB correctly interprets the `to`, `patch`, and `type` attributes.
   - The `to` path is used to determine the correct chapter folder (e.g., a path containing `chapter3_windows` will place the file in the `chapter_3` folder).
 
-- **`_icon.png`**: If you include this file, it will be used as your mod's icon in the DELTAHUB library. It should be a 1:1 aspect ratio image.
+- **Icon**: DELTAHUB supports multiple ways to specify your mod's icon:
+  - **`mod_config.json` `icon` field**: You can specify an icon using the `icon` field in `mod_config.json`. This can be:
+    - A direct URL (e.g., `"https://example.com/icon.png"`)
+    - A relative path within the mod folder (e.g., `"icon.png"` or `"icons/icon.png"`)
+  - **`_icon.png`**: For backward compatibility, if the `icon` field is not specified or the specified icon cannot be loaded, DELTAHUB will look for `_icon.png` in the mod folder. It should be a 1:1 aspect ratio image.
 
 By adhering to the standard, your mod will be seamlessly compatible with both Deltamod and DELTAHUB, reaching a wider audience without any extra work.
 
