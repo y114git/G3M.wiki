@@ -18,7 +18,7 @@ This guide explains how this compatibility works, what formats are supported, an
 
 At its core, DELTAHUB works by converting Deltamod packages into its native format on the fly. When you add a Deltamod (either as an archive or a folder), the launcher:
 
-1. **Reads Metadata:** It parses `_deltamodInfo.json` to get the mod's name, author, version, and other details.
+1. **Reads Metadata:** It parses `meta.json` to get the mod's name, author, version, and other details.
 2. **Analyzes Patches:** It reads `modding.xml` to understand which files belong to which chapter and how they should be applied (e.g., as an xdelta patch or a direct file replacement).
 3. **Creates a DELTAHUB Package:** It reorganizes the files into the standard DELTAHUB mod structure (with separate folders for each chapter) and generates a `mod_config.json` file that the launcher can understand.
 4. **Installs the Mod:** The newly converted mod appears in your library just like any other native DELTAHUB mod.
@@ -42,15 +42,15 @@ You can place Deltamod packages directly into the DELTAHUB mods folder:
 The following formats are automatically detected and converted the next time you refresh or restart the launcher:
 
 - **Archives:** `.zip`, `.7z`, `.rar`, `.tar.gz`, `.lzma`
-- **Folders:** An unzipped folder containing the `_deltamodInfo.json` and `modding.xml` files.
+- **Folders:** An unzipped folder containing the `meta.json` and `modding.xml` files.
 
 The archive or folder must contain the Deltamod files at its root, like this:
 
 ```text
 my-deltamod/
-├── _deltamodInfo.json
+├── meta.json
 ├── modding.xml
-├── _icon.png (optional)
+├── icon.png (optional)
 └── (patch files like .xdelta or .win)
 ```
 
@@ -70,7 +70,7 @@ When you click a link like this, DELTAHUB will:
 
 1. Download `deltamod.zip`.
 2. Extract it to a temporary location.
-3. Verify it's a valid Deltamod by looking for `_deltamodInfo.json`.
+3. Verify it's a valid Deltamod by looking for `meta.json`.
 4. Convert and install it.
 
 **Note:** DELTAHUB will first attempt to install the archive as a plugin (if it contains `plugin_init.py`). If that fails, it will attempt to install it as a Deltamod or DELTAHUB mod.
@@ -115,7 +115,7 @@ To ensure your Deltamod works perfectly with DELTAHUB, follow the official **Del
 
 ### Key Files
 
-- **`_deltamodInfo.json`**: This is crucial. DELTAHUB uses this for the mod's name, author, description, etc.
+- **`meta.json`**: This is crucial. DELTAHUB uses this for the mod's name, author, description, etc.
   - The `packageID` is highly recommended. DELTAHUB will use it to create a unique folder for your mod, preventing conflicts with other mods that might have the same name. If it's missing or invalid (`und.und.und`), a unique ID will be generated.
   - DELTAHUB-specific fields like `url` (link to your mod page) and `tags` will enhance how your mod is displayed in the launcher.
 
@@ -127,7 +127,7 @@ To ensure your Deltamod works perfectly with DELTAHUB, follow the official **Del
     - A direct URL (e.g., `"https://example.com/icon.png"`)
     - A relative path within the mod folder (e.g., `"icon.png"` or `"icons/icon.png"`)
     - **Absolute paths are not allowed** for security reasons
-  - **`_icon.png`**: For backward compatibility, if the `icon` field is not specified or the specified icon cannot be loaded, DELTAHUB will look for `_icon.png` in the mod folder. It should be a 1:1 aspect ratio image.
+  - **`icon.png`**: For backward compatibility, if the `icon` field is not specified or the specified icon cannot be loaded, DELTAHUB will look for `icon.png` in the mod folder. It should be a 1:1 aspect ratio image.
 
 By adhering to the standard, your mod will be seamlessly compatible with both Deltamod and DELTAHUB, reaching a wider audience without any extra work.
 
@@ -137,8 +137,8 @@ By adhering to the standard, your mod will be seamlessly compatible with both De
 
 ### Conversion Process
 
-1. **Detection:** DELTAHUB scans the mods directory for archives or folders containing `_deltamodInfo.json`.
-2. **Parsing:** The `_deltamodInfo.json` file is parsed to extract mod metadata (name, author, version, etc.).
+1. **Detection:** DELTAHUB scans the mods directory for archives or folders containing `meta.json`.
+2. **Parsing:** The `meta.json` file is parsed to extract mod metadata (name, author, version, etc.).
 3. **File Analysis:** The `modding.xml` file is read to determine which files belong to which chapters and how they should be applied.
 4. **Reorganization:** Files are reorganized into DELTAHUB's standard structure (separate folders for each chapter).
 5. **Config Generation:** A `mod_config.json` file is generated with all the necessary information for DELTAHUB to manage the mod.
@@ -187,4 +187,4 @@ A: Yes! You can distribute your mod in either format, or both. DELTAHUB will han
 A: DELTAHUB will generate a unique ID for your mod to prevent conflicts with other mods that might have the same name.
 
 **Q: Can I use DELTAHUB-specific features in a Deltamod?**  
-A: While DELTAHUB will convert your Deltamod to its native format, to use DELTAHUB-specific features (like tags, screenshots, etc.), you should create the mod directly in DELTAHUB or add these fields to your `_deltamodInfo.json` file.
+A: While DELTAHUB will convert your Deltamod to its native format, to use DELTAHUB-specific features (like tags, screenshots, etc.), you should create the mod directly in DELTAHUB or add these fields to your `meta.json` file.
