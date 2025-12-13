@@ -404,6 +404,18 @@ def on_tab_open(main_app_instance):
 
 **Note:** Currently, plugins primarily access functionality through `main_app_instance`, but `PluginAPI` provides additional helper methods for configuration management and safer access patterns.
 
+**Available PluginAPI methods:**
+
+- `get_config(key, default)` - Get a configuration value
+- `set_config(key, value)` - Set a configuration value
+- `get_mods()` - Get a list of all installed mods
+- `get_mod_by_key(key)` - Get a specific mod by its key
+- `get_app_state()` - Get the application state object
+- `get_game_mode()` - Get the current game mode class name
+- `is_game_running()` - Check if a game is currently running
+- `show_message(message_type, title, message)` - Show a message to the user
+- `log(level, message)` - Log a message (level: 'debug', 'info', 'warning', 'error')
+
 #### Accessing Application State
 
 ```python

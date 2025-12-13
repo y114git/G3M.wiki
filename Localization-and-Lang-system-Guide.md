@@ -32,7 +32,7 @@ Language files are located in a user-specific directory depending on your operat
 - **macOS:** `~/Library/Application Support/DELTAHUB/lang`
 - **Linux:** `~/.local/share/DELTAHUB/lang`
 
-DELTAHUB bundles default languages internally (English, Russian, Chinese). On first run, these are copied to your user directory. The application will automatically keep these files synchronized with updates while preserving your customizations (see "Protected Keys" below).
+DELTAHUB bundles default languages internally (English, Russian, Chinese Simplified, Chinese Traditional, Spanish). On first run, these are copied to your user directory. The application will automatically keep these files synchronized with updates while preserving your customizations (see "Protected Keys" below).
 
 ---
 

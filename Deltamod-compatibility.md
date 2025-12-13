@@ -1,6 +1,6 @@
 # 🔄 **DELTAHUB** - Deltamod Compatibility Guide
 
-To streamline the modding experience for both users and creators, DELTAHUB now features built-in compatibility with the **Deltamod** format. This means you can install many existing Deltamod mods directly through the launcher, which will handle the conversion process automatically.
+To streamline the modding experience for both users and creators, DELTAHUB features built-in compatibility with the **Deltamod** format. This means you can install many existing Deltamod mods directly through the launcher, which will handle the conversion process automatically.
 
 This guide explains how this compatibility works, what formats are supported, and what mod creators should know.
 
@@ -11,6 +11,7 @@ This guide explains how this compatibility works, what formats are supported, an
 1. [How It Works: Automatic Conversion](#-how-it-works-automatic-conversion)
 2. [Supported Installation Methods](#-supported-installation-methods)
 3. [For Mod Creators: Ensuring Compatibility](#-for-mod-creators-ensuring-compatibility)
+4. [Technical Details](#-technical-details)
 
 ---
 

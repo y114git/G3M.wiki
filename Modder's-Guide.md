@@ -57,6 +57,19 @@ Welcome to the comprehensive guide for creating, editing, and distributing mods 
 - Require an **internet connection** to create and update.
 - When created, a **Secret Key** is generated — this is mandatory for future editing.
 
+### mod_config.json Structure
+
+All DELTAHUB mods use a `mod_config.json` file that contains mod metadata and file information. Key fields include:
+
+- **`key`**: Unique identifier for the mod (previously `mod_key`, which is still supported for backward compatibility but automatically migrated)
+- **`game`**: The target game (`deltarune`, `undertale`, `undertaleyellow`, `pizzatower`, or `pizzaoven`). Previously `modgame`, which is still supported but automatically migrated
+- **`name`**: Mod name
+- **`version`**: Mod version
+- **`author`**: Mod author
+- **`files`**: Object containing chapter/file data (previously `chapters`, which is still supported but automatically migrated)
+
+**Important:** DELTAHUB automatically migrates old field names (`mod_key` → `key`, `modgame` → `game`, `chapters` → `files`) when loading mods. However, when creating new mods, always use the new field names: `key` and `game`.
+
 ---
 
 ## 🛠️ Creating and Editing a Mod
@@ -87,7 +100,7 @@ Welcome to the comprehensive guide for creating, editing, and distributing mods 
 
 ### File Types
 
-- **DATA file** - The main game data file. Can be `data.win`, `.xdelta`, `.vcdiff`, `.csx`, or other formats. DELTAHUB automatically detects the file type and applies it appropriately (patching for `.xdelta`/`.vcdiff`/`.csx`, direct replacement for others).
+- **DATA file** - The main game data file. Can be `data.win`, `.xdelta`, `.vcdiff`, `.csx`, or other formats. DELTAHUB automatically detects the file type and applies it appropriately (patching for `.xdelta`/`.vcdiff`/`.csx`, direct replacement for others). For Pizza Tower, the main data file is `data.win`.
 
 - **Additional Archives** - Any other files (sprites, music, scripts) that will be unpacked into the game folder. Supported archive formats: `.zip`, `.rar`, `.7z`, `.tar.gz`, `.lzma`.
 
@@ -209,7 +222,7 @@ my_mod_archive.zip
 This file tells DELTAHUB everything about your mod. The Mod Editor generates it for you, but if you create it manually, pay attention to these fields:
 
 - `"is_local_mod": true` — **Crucial** for mods distributed this way. It tells DELTAHUB to trust the file paths inside the archive and not try to find the mod on the central server.
-- `"mod_key"`: Can be left empty or have a unique local identifier.
+- `"key"`: Can be left empty or have a unique local identifier. **Note:** The old field name `mod_key` is still supported for backward compatibility but will be automatically migrated to `key`. New mods should use `key`.
 - `"icon"`: The icon for the mod. Can be:
   - A direct URL (e.g., `"https://example.com/icon.png"`)
   - A relative path within the mod folder (e.g., `"icon.png"` or `"icons/icon.png"`)
@@ -225,21 +238,23 @@ This file tells DELTAHUB everything about your mod. The Mod Editor generates it 
    deltahub://https://github.com/user/repo/releases/download/v1.0/mymod.zip
    ```
 
-2. **Metadata-Only Link (Smart Install):** For **public mods already in DELTAHUB**. You create an archive containing *only* the `mod_config.json` file of your public mod that must contain ONLY `mod_key`:
+2. **Metadata-Only Link (Smart Install):** For **public mods already in DELTAHUB**. You create an archive containing *only* the `mod_config.json` file of your public mod that must contain ONLY `key`:
 
    ```text
    deltahub://https://.../mymod_metadata.zip
    ```
 
-   When clicked, DELTAHUB reads the `"mod_key"` and downloads the latest files directly from its own servers. This is perfect for "Install" buttons on external sites, as the link is tiny and always points to the latest version.
+   When clicked, DELTAHUB reads the `"key"` field and downloads the latest files directly from its own servers. This is perfect for "Install" buttons on external sites, as the link is tiny and always points to the latest version.
 
    Example for `mod_config.json` in this situation:
 
    ```json
    {
-     "mod_key": "4a1a21e2cb9a4beb701df1b47eef1a2a4159dff17ce0d51ec01bd4fd0118d71b"
+     "key": "4a1a21e2cb9a4beb701df1b47eef1a2a4159dff17ce0d51ec01bd4fd0118d71b"
    }
    ```
+   
+   **Note:** The old field name `mod_key` is still supported for backward compatibility but will be automatically migrated to `key`. New mods should use `key`.
 
 3. **Direct Hash Link (Smart Install):** The most compact variant for public mods. The link contains only the mod's 64-character hash.
 
@@ -351,5 +366,13 @@ DELTAHUB supports modding for multiple games:
 - **DELTARUNE DEMO**
 - **UNDERTALE**
 - **UNDERTALE Yellow**
+- **Pizza Tower**
 
 Each game has its own mod structure and file paths, which DELTAHUB handles automatically.
+
+### Format Compatibility
+
+DELTAHUB supports automatic conversion from other mod formats:
+
+- **Deltamod format:** DELTAHUB can automatically convert Deltamod packages for DELTARUNE and UNDERTALE games. See the [Deltamod Compatibility Guide](https://github.com/y114git/DELTAHUB/wiki/Deltamod-Compatibility) for details.
+- **PizzaOven format:** DELTAHUB can automatically convert PizzaOven mods for Pizza Tower. PizzaOven mods are converted to a special `pizzaoven` format that preserves the original mod structure. See the [PizzaOven Compatibility Guide](https://github.com/y114git/DELTAHUB/wiki/PizzaOven-Compatibility) for details about how the pizzaoven format works and differs from standard DELTAHUB mods.
