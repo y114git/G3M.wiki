@@ -34,10 +34,12 @@ Welcome to the comprehensive guide for creating, editing, and distributing mods 
     - [How Does the Replacement Happen?](#how-does-the-replacement-happen)
       - [Data Files](#data-files)
       - [Additional Files (Archives)](#additional-files-archives)
+      - [XDELTA Patching for Extra Files](#xdelta-patching-for-extra-files)
   - [🔧 Technical Details](#-technical-details)
     - [Multi-Mod Merging](#multi-mod-merging)
     - [Backup and Restore System](#backup-and-restore-system)
     - [Supported Games](#supported-games)
+    - [Format Compatibility](#format-compatibility)
 
 ---
 
@@ -343,13 +345,82 @@ Supported archive formats: `.zip`, `.rar`, `.7z`, `.tar.gz`, `.lzma`.
 
 **An important note:** DELTAHUB **does not overwrite entire folders**. It operates at the file level. If the game has a `sprites` folder and your mod has an archive with a `sprites` folder, their contents will be **merged**. Files with the same names will be replaced by the files from the mod, and unique files (from both the game and the mod) will remain in their places. **Nothing is deleted**, only replaced or added.
 
+#### XDELTA Patching for Extra Files
+
+DELTAHUB supports applying XDELTA patches to individual files within your Extra archives. This is useful when you need to modify a specific game file (like a sprite or audio file) without distributing the full copyrighted file.
+
+**How it works:**
+
+If your Extra archive contains a file named `filename.extension.xdelta`, DELTAHUB will automatically:
+1. Find the original `filename.extension` in the game folder
+2. Apply the `.xdelta` patch to create the modified version
+3. Use the patched file instead of the original
+
+**Example:**
+
+```text
+my_extra_files.zip
+├── lang/
+│   └── lang_en.json           # Direct replacement
+├── sprites/
+│   └── spr_player.png.xdelta  # Patch for spr_player.png
+└── audio/
+    └── mus_battle.ogg.xdelta  # Patch for mus_battle.ogg
+```
+
+In this example:
+- `lang_en.json` will be copied directly (normal behavior)
+- `spr_player.png.xdelta` will patch the original `spr_player.png` in the game
+- `mus_battle.ogg.xdelta` will patch the original `mus_battle.ogg` in the game
+
 ---
 
 ## 🔧 Technical Details
 
 ### Multi-Mod Merging
 
-DELTAHUB supports merging multiple mods for the same chapter. When multiple mods are selected for a chapter, DELTAHUB uses the UTMTCLI tool to merge them intelligently, ensuring that mods can work together without conflicts.
+DELTAHUB supports merging multiple mods for the same chapter. When multiple mods are selected, DELTAHUB uses [UndertaleModTool](https://github.com/krzys-h/UndertaleModTool) (UTMT) to intelligently merge them.
+
+**Supported Assets for Merging:**
+
+| Asset Type | Support Level |
+|------------|---------------|
+| Code/GML | ✅ Full (replacement, new scripts) |
+| Sprites | ✅ Full (100% fidelity, all properties) |
+| Sounds | ✅ Full (audio data + metadata) |
+| Fonts | ✅ Full (including GMS2.3+ properties) |
+| Rooms | ✅ Full (layers, objects, views) |
+| GameObjects | ✅ Full (events, physics) |
+| Shaders | ✅ Full (GLSL, HLSL) |
+| Tilesets | ✅ Full |
+| Paths | ✅ Full |
+| Timelines | ✅ Full |
+| Extensions | ✅ Full |
+| Audio Groups | ✅ Full |
+
+> 📖 For detailed information about supported properties, see the **[Asset Merge Support](https://github.com/y114git/DELTAHUB/wiki/Asset-Merge-Support)** page.
+
+**Import Order:**
+
+Assets are imported in a specific order to ensure proper reference resolution:
+1. Graphics (Sprites, Backgrounds)
+2. Shaders
+3. Fonts
+4. Sounds
+5. Audio Groups
+6. Paths
+7. Rooms
+8. Game Objects
+9. Timelines
+10. Extensions
+11. Tilesets
+12. **GML Code (last)**
+
+> ⚠️ **Important:** GML code is always imported last so that all resource references are already registered when the code compiler runs.
+
+**Priority System:**
+
+When multiple mods modify the same asset, the higher priority mod's version is used. You can adjust mod priority in DELTAHUB before launching.
 
 ### Backup and Restore System
 
