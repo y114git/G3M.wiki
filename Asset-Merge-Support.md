@@ -130,6 +130,20 @@ DELTAHUB uses [UndertaleModTool](https://github.com/krzys-h/UndertaleModTool) (U
 | Group path | ✅ Full |
 | New audio groups | ✅ Full |
 
+### Texture Group Information
+| Property | Status |
+|----------|--------|
+| Group name | ✅ Full |
+| Texture pages list | ✅ Full |
+| Sprites list | ✅ Full |
+| Spine sprites list | ✅ Full (pre-2023.1) |
+| Fonts list | ✅ Full |
+| Tilesets list | ✅ Full |
+| Directory (GMS 2022.9+) | ✅ Full |
+| Extension (GMS 2022.9+) | ✅ Full |
+| Load type (GMS 2022.9+) | ✅ Full |
+| New texture group info | ✅ Full |
+
 ---
 
 ## ❌ Not Supported
@@ -160,15 +174,18 @@ Assets are imported in this order to ensure proper reference resolution:
 3. Fonts
 4. Sounds
 5. Audio Groups
-6. Paths
-7. Rooms
-8. Game Objects
-9. Timelines
-10. Extensions
-11. Tilesets
-12. **GML Code (last)**
+6. Texture Group Information
+7. Paths
+8. Rooms
+9. Game Objects
+10. Timelines
+11. Extensions
+12. Tilesets
+13. **GML Code (last)**
 
 > ⚠️ **Important**: GML code is imported last so that all resource references (sprites, sounds, fonts, etc.) are already registered when the code compiler runs.
+> 
+> 📌 **Note**: Texture Group Information is imported after Audio Groups but before Paths, as it references sprites, fonts, and tilesets that have already been imported.
 
 ---
 
